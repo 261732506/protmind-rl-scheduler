@@ -169,7 +169,42 @@ $$R(s_t, a_t) = R_{\text{comp}} + R_{\text{sched}} + R_{\text{cache}} + R_{\text
 ## Model Weights
 
 Pre-trained checkpoints (v12 RD-PPO) are available on Zenodo:
-**DOI**: *(to be added after upload)*
+**DOI**: [10.5281/zenodo.19425090](https://doi.org/10.5281/zenodo.19425090)
+
+Contents:
+- `bc_best.pt` (670KB): Behavioral cloning checkpoint from ModelAware teacher
+- `best_model.pt` (2.0MB): Final RD-PPO checkpoint (6-head reward-decomposed critic + Dual-Clip)
+- `training_log.json`: Training metrics
+
+## Platform Self-Developed Models
+
+The 9 protein models scheduled by ProtMind include two self-developed deep learning models, both trained and deployed on the ProtMind platform:
+
+### AntibodyCDR — Antibody Sequence Generation with CDR Position Control
+
+Controllable full-length antibody sequence generator using CDR boundary tokens and CDBO (CDR Boundary-Order constrained decoding). Trained on **11.08 million** OAS-derived antibody sequences with deterministic QC and leakage-free splitting.
+
+| Backbone | Parameters | Val Loss | CDR Position Accuracy | JSD |
+|----------|-----------|----------|----------------------|------|
+| **Mamba** (Selective SSM) | **88.6M** | 0.4635 | 0.9333 | 0.00190 |
+| **Transformer** (GPT-style) | **50.5M** | 0.6183 | 0.9333 | 0.00222 |
+
+- **Paper**: *Precise CDR Position Control in Antibody Sequence Generation Using Conditional Deep Generative Models* (Pan Jiang, Tsinghua University)
+- **Code**: [github.com/261732506/antibody-cdr-position-control](https://github.com/261732506/antibody-cdr-position-control)
+- **Model Weights (Zenodo)**: [10.5281/zenodo.17456002](https://doi.org/10.5281/zenodo.17456002)
+
+### PeptideDesign — Dual-Functional Antimicrobial & Cell-Penetrating Peptide Prediction
+
+Integrated computational pipeline combining ESM-2 protein language model embeddings (2560D) with physicochemical properties (15D) and sequence motifs (15D) to predict and design dual-functional peptides (AMP + CPP). Trained on **21,825** experimentally validated sequences with 5-fold cross-validation achieving 82-88% accuracy.
+
+| Classifier | AMP | CPP | AOP | AHP |
+|-----------|-----|-----|-----|-----|
+| Cross-val Accuracy | 88% | 82% | 84% | 85% |
+| Literature Validation | 88% | 84% | — | — |
+
+- **Paper**: *An Integrated Computational Pipeline for Prioritizing Dual-Functional Antimicrobial and Cell-Penetrating Peptide Candidates* (Pan Jiang, Tsinghua University)
+- **Code**: [github.com/261732506/peptide-activity-prediction](https://github.com/261732506/peptide-activity-prediction)
+- **Data & Models (Zenodo)**: [10.5281/zenodo.17454463](https://doi.org/10.5281/zenodo.17454463)
 
 ## Citation
 
